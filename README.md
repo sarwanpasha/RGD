@@ -1,1 +1,41 @@
-# RGD
+# RGD: Delay-Compensated Momentum via Gradient Forecasting
+
+Code for training with **stale (delayed) gradients**, as they arise in asynchronous pipeline-parallel training,
+asynchronous / federated data-parallel training, and other systems where a gradient computed at an old iterate is
+applied to the current one. The delay is compensated by linearly **forecasting** the gradient forward in time before
+it enters a momentum (heavy-ball or Adam-type) update:
+
+    g_hat = g(x_{t-tau}) + gamma * tau * ( g(x_{t-tau}) - g(x_{t-tau-1}) )
+
+The same-batch variant (`*_sb`) evaluates both gradients on one mini-batch, removing sampling noise from the finite
+difference; in pipeline parallelism `tau` is set per stage, and under random asynchronous delays it is the delay
+observed when the gradient arrives.
+
+## Contents
+
+| File | Purpose |
+|---|---|
+| `delayed_quadratic.py` | Exact spectral (companion-matrix) analysis of delayed heavy-ball / NAG with and without forecasting on quadratics (`e1`), and delayed full-batch runs on quadratics, MNIST least squares and logistic regression (`e2`). CPU only. |
+| `delayed_dl.py` | Deep-learning experiments with simulated staleness: per-stage pipeline delays (`--delay_mode pipeline --stages S`) or random asynchronous delays (`--delay_mode random --mean_delay D`). Tasks: CIFAR-10 ResNet-18 and byte-level transformer language models on enwik8, protein sequences and DNA (`--data`). Optional per-stage gradient-fidelity probes (`--diag_every`). |
+| `prep_data.py`, `prep_bio.py` | Download CIFAR-10 / MNIST, and UniProtKB/Swiss-Prot protein sequences and human chr21 (hg38) DNA. enwik8 is available from http://mattmahoney.net/dc/enwik8.zip. |
+| `make_jobs_round1.py`, `make_jobs_round2.py` | Generate the experiment grids (one command line per run). |
+| `run_slurm.sbatch` | Template SLURM script that packs several runs onto one GPU node. |
+| `analyze.py` | Summaries of all experiments. |
+
+## Optimizers (`--opt`)
+
+`sgdm`, `nag`, `adamw`, `adan` (baselines); `dcasgd` (delay-compensated ASGD); `wpred`, `wpred_adamw`
+(linear weight prediction); `fhb`, `fadamw` (gradient forecasting with an EMA of gradient differences, `--dbeta`);
+`fhb_sb`, `fadamw_sb` (same-batch gradient forecasting). `--gamma` scales the forecast horizon.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python prep_data.py data && python prep_bio.py data
+export LF_DATA=./data LF_OUT=./results
+OMP_NUM_THREADS=1 SLURM_CPUS_PER_TASK=16 python delayed_quadratic.py e1      # exact spectral analysis
+python make_jobs_round2.py                                                   # writes jobs_r2.txt
+python delayed_dl.py jobs_r2.txt 0 1                                         # run every line (worker 0 of 1)
+python analyze.py results
+```

@@ -1,0 +1,7 @@
+data/
+results/
+logs/
+__pycache__/
+*.err
+*.json
+jobs_*.txt
