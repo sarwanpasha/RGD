@@ -1,4 +1,5 @@
 numpy
 scipy
+scikit-learn
 torch>=2.2
 torchvision

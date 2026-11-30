@@ -17,6 +17,7 @@ observed when the gradient arrives.
 |---|---|
 | `delayed_quadratic.py` | Exact spectral (companion-matrix) analysis of delayed heavy-ball / NAG with and without forecasting on quadratics (`e1`), and delayed full-batch runs on quadratics, MNIST least squares and logistic regression (`e2`). CPU only. |
 | `delayed_dl.py` | Deep-learning experiments with simulated staleness: per-stage pipeline delays (`--delay_mode pipeline --stages S`) or random asynchronous delays (`--delay_mode random --mean_delay D`). Tasks: CIFAR-10 ResNet-18 and byte-level transformer language models on enwik8, protein sequences and DNA (`--data`). Optional per-stage gradient-fidelity probes (`--diag_every`). |
+| `clinical_delayed.py`, `clinical_probe.py`, `clinical_fidelity.py` | Delayed full-batch training of a breast-cancer (Wisconsin Diagnostic) malignancy classifier with all baselines, and the gradient-fidelity / forecastability probes. CPU only (`scikit-learn`). |
 | `prep_data.py`, `prep_bio.py` | Download CIFAR-10 / MNIST, and UniProtKB/Swiss-Prot protein sequences and human chr21 (hg38) DNA. enwik8 is available from http://mattmahoney.net/dc/enwik8.zip. |
 | `make_jobs_round1.py`, `make_jobs_round2.py` | Generate the experiment grids (one command line per run). |
 | `run_slurm.sbatch` | Template SLURM script that packs several runs onto one GPU node. |
