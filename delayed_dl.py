@@ -45,6 +45,19 @@ class CharLM(nn.Module):
     def stage_modules(s):
         return [nn.ModuleList([s.emb, s.pos]), *s.blocks, nn.ModuleList([s.ln, s.head])]
 
+class CharCls(nn.Module):
+    """byte-level transformer encoder for sequence classification (masked mean pooling, pad byte = 0)"""
+    def __init__(s, ncls, V=256, d=256, L=4, h=4, ctx=512):
+        super().__init__(); s.emb = nn.Embedding(V, d); s.pos = nn.Embedding(ctx, d)
+        s.blocks = nn.ModuleList([TBlock(d, h) for _ in range(L)]); s.ln = nn.LayerNorm(d); s.head = nn.Linear(d, ncls)
+    def forward(s, x):
+        T = x.shape[1]; z = s.emb(x) + s.pos.weight[:T].unsqueeze(0)
+        for b in s.blocks: z = b(z, None)
+        m = (x != 0).unsqueeze(-1).to(z.dtype)
+        return s.head(s.ln((z * m).sum(1) / m.sum(1).clamp(min=1.0)))
+    def stage_modules(s):
+        return [nn.ModuleList([s.emb, s.pos]), *s.blocks, nn.ModuleList([s.ln, s.head])]
+
 # ---------------- data ----------------
 DATA = os.environ.get("LF_DATA", "data")
 def cifar(dev):
@@ -121,8 +134,13 @@ def train(args):
     if args.task == "cifar":
         Xtr, Ytr, Xte, Yte = cifar(dev); model = ResNet18().to(dev)
         steps_per_ep = Xtr.shape[0] // args.bs; T = args.epochs * steps_per_ep
+    elif args.task == "cls":
+        Z = np.load(f"{DATA}/{args.data}.npz")
+        Xtr, Ytr = torch.from_numpy(Z["Xtr"].astype(np.int64)).to(dev), torch.from_numpy(Z["ytr"].astype(np.int64)).to(dev)
+        Xte, Yte = torch.from_numpy(Z["Xte"].astype(np.int64)).to(dev), torch.from_numpy(Z["yte"].astype(np.int64)).to(dev)
+        model = CharCls(int(Z["ytr"].max()) + 1, d=args.d_model, L=args.n_layers, h=args.n_heads, ctx=Xtr.shape[1]).to(dev); T = args.steps
     else:
-        tr, va = load_bytes(dev, args.data); model = CharLM(ctx=args.ctx).to(dev); T = args.steps
+        tr, va = load_bytes(dev, args.data); model = CharLM(d=args.d_model, L=args.n_layers, h=args.n_heads, ctx=args.ctx).to(dev); T = args.steps
     params = [p for p in model.parameters()]
     # check parameter registration order matches forward-order stage modules
     so = [p for m in model.stage_modules() for p in m.parameters()]
@@ -167,13 +185,15 @@ def train(args):
         if args.task == "cifar":
             idx = torch.randint(0, Xtr.shape[0], (args.bs,), device=dev)
             batch = (augment(Xtr[idx]).contiguous(), Ytr[idx])
+        elif args.task == "cls":
+            idx = torch.randint(0, Xtr.shape[0], (args.bs,), device=dev); batch = (Xtr[idx], Ytr[idx])
         else:
             ix = torch.randint(0, tr.numel() - args.ctx - 1, (args.bs,), device=dev)
             batch = (torch.stack([tr[i:i+args.ctx] for i in ix]), torch.stack([tr[i+1:i+1+args.ctx] for i in ix]))
         def grad_at(vec):
             v2p(vec, params)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                if args.task == "cifar": l = F.cross_entropy(model(batch[0]), batch[1])
+                if args.task in ("cifar", "cls"): l = F.cross_entropy(model(batch[0]).float(), batch[1])
                 else: l = F.cross_entropy(model(batch[0]).float().view(-1, 256), batch[1].view(-1))
             model.zero_grad(set_to_none=True); l.backward()
             return l, torch.cat([p.grad.reshape(-1) for p in params]).float()
@@ -210,6 +230,11 @@ def evaluate(args, model, params, P, L):
             for i in range(0, Xte.shape[0], 1000):
                 correct += (model(Xte[i:i+1000]).argmax(1) == Yte[i:i+1000]).sum().item()
             out["test_acc"] = correct / Xte.shape[0]
+        elif args.task == "cls":
+            Xte, Yte = L["Xte"], L["Yte"]; correct = 0
+            for i in range(0, Xte.shape[0], 256):
+                correct += (model(Xte[i:i+256]).argmax(1) == Yte[i:i+256]).sum().item()
+            out["test_acc"] = correct / Xte.shape[0]
         else:
             va = L["va"]; tot = 0.0; g = torch.Generator(device="cuda"); g.manual_seed(0)
             for _ in range(20):
@@ -230,6 +255,7 @@ def get_args(argv=None):
     ap.add_argument("--epochs", type=int, default=30); ap.add_argument("--steps", type=int, default=4000)
     ap.add_argument("--bs", type=int, default=256); ap.add_argument("--ctx", type=int, default=256)
     ap.add_argument("--eval_every", type=int, default=1000); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--d_model", type=int, default=384); ap.add_argument("--n_layers", type=int, default=6); ap.add_argument("--n_heads", type=int, default=6)
     ap.add_argument("--data", default="enwik8"); ap.add_argument("--diag_every", type=int, default=0)
     ap.add_argument("--tag", default="run"); ap.add_argument("--out", default=os.environ.get("LF_OUT", "results"))
     return ap.parse_args(argv)

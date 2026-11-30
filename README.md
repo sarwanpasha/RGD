@@ -16,10 +16,11 @@ observed when the gradient arrives.
 | File | Purpose |
 |---|---|
 | `delayed_quadratic.py` | Exact spectral (companion-matrix) analysis of delayed heavy-ball / NAG with and without forecasting on quadratics (`e1`), and delayed full-batch runs on quadratics, MNIST least squares and logistic regression (`e2`). CPU only. |
-| `delayed_dl.py` | Deep-learning experiments with simulated staleness: per-stage pipeline delays (`--delay_mode pipeline --stages S`) or random asynchronous delays (`--delay_mode random --mean_delay D`). Tasks: CIFAR-10 ResNet-18 and byte-level transformer language models on enwik8, protein sequences and DNA (`--data`). Optional per-stage gradient-fidelity probes (`--diag_every`). |
+| `delayed_dl.py` | Deep-learning experiments with simulated staleness: per-stage pipeline delays (`--delay_mode pipeline --stages S`) or random asynchronous delays (`--delay_mode random --mean_delay D`). Tasks: CIFAR-10 ResNet-18, byte-level transformer language models on enwik8, protein sequences and DNA (`--task lm --data`), and byte-level sequence classification (`--task cls --data protein_species|dna_promoter`). Optional per-stage gradient-fidelity probes (`--diag_every`). |
 | `clinical_delayed.py`, `clinical_probe.py`, `clinical_fidelity.py` | Delayed full-batch training of a breast-cancer (Wisconsin Diagnostic) malignancy classifier with all baselines, and the gradient-fidelity / forecastability probes. CPU only (`scikit-learn`). |
 | `prep_data.py`, `prep_bio.py` | Download CIFAR-10 / MNIST, and UniProtKB/Swiss-Prot protein sequences and human chr21 (hg38) DNA. enwik8 is available from http://mattmahoney.net/dc/enwik8.zip. |
-| `make_jobs_round1.py`, `make_jobs_round2.py` | Generate the experiment grids (one command line per run). |
+| `prep_cls.py` | Builds two labelled biological sequence-classification sets: protein species of origin (UniProtKB/Swiss-Prot, 10 species) and promoter detection on human chr21 (RefSeq transcription start sites). Run after `prep_bio.py`. |
+| `make_jobs_round1.py`, `make_jobs_round2.py`, `make_jobs_round3.py` | Generate the experiment grids (one command line per run). |
 | `run_slurm.sbatch` | Template SLURM script that packs several runs onto one GPU node. |
 | `analyze.py` | Summaries of all experiments. |
 
@@ -33,7 +34,7 @@ observed when the gradient arrives.
 
 ```bash
 pip install -r requirements.txt
-python prep_data.py data && python prep_bio.py data
+python prep_data.py data && python prep_bio.py data && python prep_cls.py data
 export LF_DATA=./data LF_OUT=./results
 OMP_NUM_THREADS=1 SLURM_CPUS_PER_TASK=16 python delayed_quadratic.py e1      # exact spectral analysis
 python make_jobs_round2.py                                                   # writes jobs_r2.txt
