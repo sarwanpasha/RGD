@@ -1,4 +1,4 @@
-# RGD: delayed-gradient deep learning sims (pipeline staleness / async random delays)
+# LossFunc: delayed-gradient deep learning sims (pipeline staleness / async random delays)
 import torch, torch.nn as nn, torch.nn.functional as F, numpy as np, json, os, sys, time, math, argparse, collections
 from torch.nn.utils import parameters_to_vector as p2v, vector_to_parameters as v2p
 
@@ -100,16 +100,21 @@ class FlatOpt:
             g = g + a * s.d / (1 - s.dbeta ** max(s.t - 1, 1))
         if n == "dcasgd" and p_stale is not None:
             g = g + s.dc_lam * g * g * (p - p_stale)
-        if n in ("sgdm", "nag", "dcasgd", "wpred", "fhb", "fhb_sb"):
+        if n == "nagpp":   # Ajanthan et al. 2025, Eq. 10: w+ = w + b(w - w_prev) - lr(1-b) g(delayed look-ahead)
+            g = g + s.wd * p
+            if not hasattr(s, "pprev"): s.pprev = p.clone()
+            d = s.beta * (p - s.pprev); s.pprev = p.clone()
+            p.add_(d).sub_((1 - s.beta) * lr * g)
+        elif n in ("sgdm", "nag", "dcasgd", "wpred", "fhb", "fhb_sb", "fsec", "fhyb", "pipemare"):
             g = g + s.wd * p
             s.m.mul_(s.beta).add_(g)
             upd = g + s.beta * s.m if n == "nag" else s.m
-            p.add_(upd, alpha=-lr)
-        elif n in ("adamw", "fadamw", "wpred_adamw", "fadamw_sb"):
+            p.sub_(upd * lr)
+        elif n in ("adamw", "fadamw", "wpred_adamw", "fadamw_sb", "fsec_adamw", "fhyb_adamw", "pipemare_adamw", "nagpp_adamw"):
             b1, b2 = s.betas
             s.m.mul_(b1).add_(g, alpha=1 - b1); s.v.mul_(b2).addcmul_(g, g, value=1 - b2)
             mh = s.m / (1 - b1 ** s.t); vh = s.v / (1 - b2 ** s.t)
-            p.mul_(1 - lr * s.wd).addcdiv_(mh, vh.sqrt().add_(1e-8), value=-lr)
+            p.mul_(1 - lr * s.wd).sub_(lr * mh / vh.sqrt().add_(1e-8))
         elif n == "adan":   # Xie et al. 2024, beta1=0.02, beta2=0.08, beta3=0.01 (their convention)
             b1, b2, b3 = 0.02, 0.08, 0.01
             dg = torch.zeros_like(g) if s.gprev is None else g - s.gprev; s.gprev = g.clone()
@@ -158,6 +163,11 @@ def train(args):
     alpha_vec = args.gamma * tau_vec if args.delay_mode == "pipeline" else torch.full((n,), args.gamma, device=dev)
     opt = FlatOpt(args.opt, n, dev, args.lr, args.wd, beta=args.beta, alpha_vec=alpha_vec, dbeta=args.dbeta)
     hist = collections.deque([P.clone() for _ in range(maxtau + 1)], maxlen=maxtau + 1)  # hist[-1] = current
+    la = 0.99 if args.opt == "nagpp_adamw" else args.beta          # delayed Nesterov look-ahead coefficient
+    if args.opt == "nagpp_adamw": opt.betas = (0.99, 0.999)
+    stage_scale = torch.ones(n, device=dev)                          # PipeMare T1: lr_s = lr / tau_s^{p_k}
+    for (a, b), t_ in zip(sl, taus): stage_scale[a:b] = float(max(t_, 1))
+    sec = dict(num=torch.zeros(n, device=dev), den=torch.zeros(n, device=dev), g=None, x=None)   # secant curvature state
     log = []; diag = []; t0 = time.time(); warm = int(0.03 * T)
     rng = np.random.default_rng(args.seed)
     for t in range(T):
@@ -169,14 +179,18 @@ def train(args):
             Pst = torch.empty_like(P); Pst1 = torch.empty_like(P) if sb else None
             for (a, b), tau in zip(sl, taus):
                 x0, x1 = hist[-1 - tau][a:b], hist[-2 - tau][a:b]
-                Pst[a:b] = x0 + (args.gamma * tau) * (x0 - x1) if args.opt.startswith("wpred") else x0
+                if args.opt.startswith("wpred") or args.opt.startswith("fhyb"): Pst[a:b] = x0 + (args.gamma * tau) * (x0 - x1)
+                elif args.opt.startswith("nagpp"): Pst[a:b] = x0 + la * (x0 - x1)
+                else: Pst[a:b] = x0
                 if sb: Pst1[a:b] = x1
             alpha_now = alpha_vec
         elif args.delay_mode == "random":
             tau = int(rng.integers(0, 2 * args.mean_delay + 1)); tau_scale = float(tau)
             x0, x1 = hist[-1 - tau], hist[-2 - tau]
             # weight prediction must commit to a delay before it is known -> uses the mean delay
-            Pst = x0 + (args.gamma * args.mean_delay) * (x0 - x1) if args.opt.startswith("wpred") else x0
+            if args.opt.startswith("wpred") or args.opt.startswith("fhyb"): Pst = x0 + (args.gamma * args.mean_delay) * (x0 - x1)
+            elif args.opt.startswith("nagpp"): Pst = x0 + la * (x0 - x1)
+            else: Pst = x0
             Pst1 = x1 if sb else None
             alpha_now = args.gamma * tau      # same-batch forecast uses the delay observed on arrival
         else:
@@ -201,6 +215,18 @@ def train(args):
         if sb:   # same-batch finite difference: g(x_{t-tau}) + alpha * (g(x_{t-tau}) - g(x_{t-tau-1})) on one mini-batch
             _, g1 = grad_at(Pst1)
             g = g + alpha_now * (g - g1)
+        if args.opt.startswith("fsec") or args.opt.startswith("fhyb"):
+            # FoMo-secant: diagonal secant curvature h ~ E[dg*dx]/E[dx*dx] from consecutive (evaluation point, gradient) pairs,
+            # then forecast the gradient to the CURRENT weights using the exactly known displacement P - Pst (any delay).
+            if sec["g"] is not None:
+                dx = Pst - sec["x"]; dg = g - sec["g"]
+                sec["num"].mul_(0.99).add_(dg * dx, alpha=0.01); sec["den"].mul_(0.99).add_(dx * dx, alpha=0.01)
+            sec["g"], sec["x"] = g.clone(), Pst.clone()
+            hcur = (sec["num"] / (sec["den"] + 1e-20)).clamp_(min=0.0)
+            corr = (args.gamma if args.opt.startswith("fsec") else 1.0) * hcur * (P - Pst)
+            cn, gn_ = corr.norm(), g.norm()
+            if cn > gn_: corr = corr * (gn_ / (cn + 1e-12))
+            g = g + corr
         if args.diag_every and t % args.diag_every == 0 and args.delay_mode != "none":
             # interpretability probe: fidelity of the applied gradient vs. the true current gradient, per pipeline stage
             _, gt = grad_at(P.clone())
@@ -212,6 +238,8 @@ def train(args):
             gn = g.norm(); g = g * torch.clamp(args.clip / (gn + 1e-6), max=1.0)
         p_stale = hist[-1 - (taus[0] if args.delay_mode == "pipeline" else 0)]
         if args.opt == "dcasgd" and args.delay_mode != "none": p_stale = Pst
+        if args.opt.startswith("pipemare"):
+            pk = 1.0 - min(t / max(5 * warm, 1), 1.0); lr = lr / stage_scale ** pk
         opt.step(P, g, p_stale=p_stale, lr=lr, tau_scale=tau_scale)
         if not torch.isfinite(P).all():
             log.append(dict(step=t, diverged=True)); break
