@@ -79,6 +79,36 @@ def load_bytes(dev, name):
     tr, va = raw[:int(0.9 * n)], raw[int(0.9 * n):int(0.95 * n)]
     return torch.from_numpy(tr.astype(np.int64)).to(dev), torch.from_numpy(va.astype(np.int64)).to(dev)
 
+class INetBatches(torch.utils.data.Dataset):
+    """ImageNet memmap (N,R,R,3) uint8 -> random mini-batches (sampled with replacement, like the other tasks)"""
+    def __init__(s, root, R, bs, T, seed): s.root, s.R, s.bs, s.T, s.seed = root, R, bs, T, seed; s.X = None
+    def __len__(s): return s.T
+    def __getitem__(s, k):
+        if s.X is None: s.X = np.load(f"{s.root}/train_x_r{s.R}.npy", mmap_mode="r"); s.Y = np.load(f"{s.root}/train_y.npy")
+        idx = np.sort(np.random.default_rng((s.seed, k)).integers(0, s.X.shape[0], s.bs))
+        return torch.from_numpy(np.ascontiguousarray(s.X[idx])), torch.from_numpy(s.Y[idx].astype(np.int64))
+
+INET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1) * 255; INET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1) * 255
+def inet_augment(xb, out=128):
+    """per-sample RandomResizedCrop(scale 0.25-1, ratio 3/4-4/3) + horizontal flip, on the GPU"""
+    from torchvision.ops import roi_align
+    x = xb.cuda(non_blocking=True).permute(0, 3, 1, 2).float(); n, _, H, W = x.shape; d = x.device
+    area = torch.empty(n, device=d).uniform_(0.25, 1.0) * H * W
+    logr = torch.empty(n, device=d).uniform_(math.log(3 / 4), math.log(4 / 3)); r = torch.exp(logr)
+    w = torch.sqrt(area * r).clamp(8, W); h = torch.sqrt(area / r).clamp(8, H)
+    x0 = torch.rand(n, device=d) * (W - w); y0 = torch.rand(n, device=d) * (H - h)
+    boxes = torch.stack([torch.arange(n, device=d, dtype=torch.float), x0, y0, x0 + w, y0 + h], 1)
+    x = roi_align(x, boxes, (out, out), spatial_scale=1.0, sampling_ratio=2, aligned=True)
+    flip = torch.rand(n, device=d) < 0.5; x = torch.where(flip.view(-1, 1, 1, 1), x.flip(3), x)
+    return ((x - INET_MEAN.to(d)) / INET_STD.to(d)).contiguous()
+
+def inet_model():
+    import torchvision
+    m = torchvision.models.resnet50(weights=None, zero_init_residual=True)
+    blocks = [b for l in (m.layer1, m.layer2, m.layer3, m.layer4) for b in l]
+    m.stage_modules = lambda: [nn.ModuleList([m.conv1, m.bn1]), *blocks, m.fc]
+    return m
+
 # ---------------- optimizers on flat vectors ----------------
 class FlatOpt:
     """name in: sgdm nag dcasgd wpred fhb fhb_sb adamw fadamw fadamw_sb wpred_adamw adan
@@ -139,6 +169,12 @@ def train(args):
     if args.task == "cifar":
         Xtr, Ytr, Xte, Yte = cifar(dev); model = ResNet18().to(dev)
         steps_per_ep = Xtr.shape[0] // args.bs; T = args.epochs * steps_per_ep
+    elif args.task == "imagenet":
+        root = f"{DATA}/imagenet"; model = inet_model().to(dev)
+        Xte = np.load(f"{root}/val_x_r{args.res}.npy", mmap_mode="r"); Yte = torch.from_numpy(np.load(f"{root}/val_y.npy").astype(np.int64)).to(dev)
+        steps_per_ep = 1281167 // args.bs; T = args.epochs * steps_per_ep
+        loader = iter(torch.utils.data.DataLoader(INetBatches(root, args.res, args.bs, T, args.seed), batch_size=None, shuffle=False,
+                                                  num_workers=args.workers, pin_memory=True, prefetch_factor=4, persistent_workers=True))
     elif args.task == "cls":
         Z = np.load(f"{DATA}/{args.data}.npz")
         Xtr, Ytr = torch.from_numpy(Z["Xtr"].astype(np.int64)).to(dev), torch.from_numpy(Z["ytr"].astype(np.int64)).to(dev)
@@ -201,6 +237,8 @@ def train(args):
             batch = (augment(Xtr[idx]).contiguous(), Ytr[idx])
         elif args.task == "cls":
             idx = torch.randint(0, Xtr.shape[0], (args.bs,), device=dev); batch = (Xtr[idx], Ytr[idx])
+        elif args.task == "imagenet":
+            xb, yb = next(loader); batch = (inet_augment(xb, args.crop), yb.to(dev, non_blocking=True))
         else:
             ix = torch.randint(0, tr.numel() - args.ctx - 1, (args.bs,), device=dev)
             batch = (torch.stack([tr[i:i+args.ctx] for i in ix]), torch.stack([tr[i+1:i+1+args.ctx] for i in ix]))
@@ -208,6 +246,7 @@ def train(args):
             v2p(vec, params)
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 if args.task in ("cifar", "cls"): l = F.cross_entropy(model(batch[0]).float(), batch[1])
+                elif args.task == "imagenet": l = F.cross_entropy(model(batch[0]).float(), batch[1], label_smoothing=0.1)
                 else: l = F.cross_entropy(model(batch[0]).float().view(-1, 256), batch[1].view(-1))
             model.zero_grad(set_to_none=True); l.backward()
             return l, torch.cat([p.grad.reshape(-1) for p in params]).float()
@@ -258,6 +297,13 @@ def evaluate(args, model, params, P, L):
             for i in range(0, Xte.shape[0], 1000):
                 correct += (model(Xte[i:i+1000]).argmax(1) == Yte[i:i+1000]).sum().item()
             out["test_acc"] = correct / Xte.shape[0]
+        elif args.task == "imagenet":
+            Xte, Yte = L["Xte"], L["Yte"]; c1 = c5 = 0; o = (args.res - args.crop) // 2
+            for i in range(0, Xte.shape[0], 500):
+                xb = torch.from_numpy(np.ascontiguousarray(Xte[i:i+500, o:o+args.crop, o:o+args.crop])).cuda().permute(0, 3, 1, 2).float()
+                lo = model(((xb - INET_MEAN.cuda()) / INET_STD.cuda()).contiguous()).float(); top = lo.topk(5, 1).indices; y = Yte[i:i+500]
+                c1 += (top[:, 0] == y).sum().item(); c5 += (top == y[:, None]).any(1).sum().item()
+            out["test_acc"] = c1 / Xte.shape[0]; out["top5"] = c5 / Xte.shape[0]
         elif args.task == "cls":
             Xte, Yte = L["Xte"], L["Yte"]; correct = 0
             for i in range(0, Xte.shape[0], 256):
@@ -284,6 +330,7 @@ def get_args(argv=None):
     ap.add_argument("--bs", type=int, default=256); ap.add_argument("--ctx", type=int, default=256)
     ap.add_argument("--eval_every", type=int, default=1000); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--d_model", type=int, default=384); ap.add_argument("--n_layers", type=int, default=6); ap.add_argument("--n_heads", type=int, default=6)
+    ap.add_argument("--res", type=int, default=144); ap.add_argument("--crop", type=int, default=128); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--data", default="enwik8"); ap.add_argument("--diag_every", type=int, default=0)
     ap.add_argument("--tag", default="run"); ap.add_argument("--out", default=os.environ.get("LF_OUT", "results"))
     return ap.parse_args(argv)
