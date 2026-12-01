@@ -1,6 +1,6 @@
 # Real multi-GPU pipeline-parallel throughput: synchronous GPipe (flush every step) vs asynchronous 1F1B
 # (PipeDream-style, no flush, each stage updates right after its own backward pass -> per-stage staleness S-1-s).
-# One process per GPU / node. Launch with srun; rank from SLURM_PROCID or PMI_RANK.
+# One process per GPU / node.  Launch with srun (or ibrun); rank from SLURM_PROCID or PMI_RANK.
 import os, sys, time, json, argparse, torch, torch.nn as nn, torch.nn.functional as F, torch.distributed as dist
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from delayed_dl import TBlock
@@ -32,36 +32,57 @@ opt = torch.optim.AdamW(stage.parameters(), lr=1e-4)
 shape = (a.mb, a.ctx, a.d)
 def data(): return torch.randint(0, 256, (a.mb, a.ctx + 1), device=dev)
 
-def fwd(buf):
+prev = rank - 1 if rank > 0 else None; nxt = rank + 1 if rank < S - 1 else None
+
+def p2p(send_t=None, send_to=None, recv_from=None):
+    # batched point-to-point (Megatron-style): paired send/recv cannot deadlock between neighbouring stages
+    ops = []; r = None
+    if send_t is not None and send_to is not None: ops.append(dist.P2POp(dist.isend, send_t, send_to))
+    if recv_from is not None:
+        r = torch.empty(shape, device=dev, dtype=torch.bfloat16); ops.append(dist.P2POp(dist.irecv, r, recv_from))
+    if ops:
+        for q in dist.batch_isend_irecv(ops): q.wait()
+    return r
+
+def compute_fwd(xin):
     if rank == 0:
         b = data(); x, y = b[:, :-1], b[:, 1:]
     else:
-        x = torch.empty(shape, device=dev, dtype=torch.bfloat16); dist.recv(x, rank - 1); x.requires_grad_(True); y = None
-        if rank == S - 1: y = torch.randint(0, 256, (a.mb, a.ctx), device=dev)
+        x = xin.requires_grad_(True); y = torch.randint(0, 256, (a.mb, a.ctx), device=dev) if rank == S - 1 else None
     with torch.autocast("cuda", dtype=torch.bfloat16): out = stage(x)
-    if rank < S - 1: dist.send(out.detach().to(torch.bfloat16).contiguous(), rank + 1)
-    buf.append((x, out, y))
+    return x, out, y
 
-def bwd(buf):
-    x, out, y = buf.pop(0)
-    if rank == S - 1:
-        loss = F.cross_entropy(out.float().reshape(-1, 256), y.reshape(-1)); loss.backward()
-    else:
-        gr = torch.empty(shape, device=dev, dtype=torch.bfloat16); dist.recv(gr, rank + 1); out.backward(gr.to(out.dtype))
-    if rank > 0: dist.send(x.grad.to(torch.bfloat16).contiguous(), rank - 1)
+def act(rec): return None if rank == S - 1 else rec[1].detach().to(torch.bfloat16).contiguous()
+
+def compute_bwd(rec, g):
+    x, out, y = rec
+    if rank == S - 1: F.cross_entropy(out.float().reshape(-1, 256), y.reshape(-1)).backward()
+    else: out.backward(g.to(out.dtype))
+    return None if rank == 0 else x.grad.to(torch.bfloat16).contiguous()
 
 def sync_step():   # GPipe: M forwards, M backwards, one update (pipeline flush)
-    buf = []
-    for _ in range(a.M): fwd(buf)
-    for _ in range(a.M): bwd(buf)
+    q = []
+    for _ in range(a.M):
+        rec = compute_fwd(p2p(recv_from=prev)); q.append(rec); p2p(send_t=act(rec), send_to=nxt)
+    for _ in range(a.M):
+        g = p2p(recv_from=nxt); p2p(send_t=compute_bwd(q.pop(0), g), send_to=prev)
     opt.step(); opt.zero_grad(set_to_none=True)
 
-def async_run(n_mb):   # 1F1B without flush; each stage steps after every micro-batch backward
-    buf = []; warm = S - 1 - rank
-    for _ in range(warm): fwd(buf)
-    for _ in range(n_mb - warm):
-        fwd(buf); bwd(buf); opt.step(); opt.zero_grad(set_to_none=True)
-    for _ in range(warm): bwd(buf); opt.step(); opt.zero_grad(set_to_none=True)
+def step(): opt.step(); opt.zero_grad(set_to_none=True)
+
+def async_run(n):   # 1F1B without flush (PipeDream); each stage updates after every micro-batch backward
+    warm = min(S - 1 - rank, n); rem = n - warm; q = []
+    for _ in range(warm):
+        rec = compute_fwd(p2p(recv_from=prev)); q.append(rec); p2p(send_t=act(rec), send_to=nxt)
+    xin = p2p(recv_from=prev) if rem > 0 else None
+    for i in range(rem):
+        rec = compute_fwd(xin); q.append(rec)
+        g = p2p(send_t=act(rec), send_to=nxt, recv_from=nxt)          # send forward, receive backward
+        gin = compute_bwd(q.pop(0), g); step()
+        if i == rem - 1: p2p(send_t=gin, send_to=prev); xin = None
+        else: xin = p2p(send_t=gin, send_to=prev, recv_from=prev)    # send backward, receive forward
+    for _ in range(warm):
+        g = p2p(recv_from=nxt); gin = compute_bwd(q.pop(0), g); step(); p2p(send_t=gin, send_to=prev)
 
 dist.barrier()
 for rep in range(2):   # rep 0 = warm-up, rep 1 = timed
