@@ -172,7 +172,7 @@ def train(args):
     elif args.task == "imagenet":
         root = f"{DATA}/imagenet"; model = inet_model().to(dev)
         Xte = np.load(f"{root}/val_x_r{args.res}.npy", mmap_mode="r"); Yte = torch.from_numpy(np.load(f"{root}/val_y.npy").astype(np.int64)).to(dev)
-        steps_per_ep = 1281167 // args.bs; T = args.epochs * steps_per_ep
+        steps_per_ep = int(os.environ.get("LF_INET_N", 1281167)) // args.bs; T = args.epochs * steps_per_ep
         loader = iter(torch.utils.data.DataLoader(INetBatches(root, args.res, args.bs, T, args.seed), batch_size=None, shuffle=False,
                                                   num_workers=args.workers, pin_memory=True, prefetch_factor=4, persistent_workers=True))
     elif args.task == "cls":
@@ -278,7 +278,7 @@ def train(args):
         p_stale = hist[-1 - (taus[0] if args.delay_mode == "pipeline" else 0)]
         if args.opt == "dcasgd" and args.delay_mode != "none": p_stale = Pst
         if args.opt.startswith("pipemare"):
-            pk = 1.0 - min(t / max(5 * warm, 1), 1.0); lr = lr / stage_scale ** pk
+            pk = 1.0 - min(t / max(5 * warm, 1), 1.0); lr = lr / (stage_scale if args.delay_mode == "pipeline" else float(max(tau_scale, 1.0))) ** pk   # random delays: scale by the realized delay
         opt.step(P, g, p_stale=p_stale, lr=lr, tau_scale=tau_scale)
         if not torch.isfinite(P).all():
             log.append(dict(step=t, diverged=True)); break
