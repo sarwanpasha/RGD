@@ -1,0 +1,36 @@
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_fhyb_lr0.2_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_fhyb_lr0.4_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_wpred_lr0.2_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_wpred_lr0.4_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_sgdm_lr0.2_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_sgdm_lr0.4_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_pipemare_lr0.2_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_pipemare_lr0.4_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_nag_lr0.2_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_nag_lr0.4_s0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.2 --wd 5e-05 --seed 0 --tag E35_S16_fhb_lr0.2_s0 --dbeta 0.0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.4 --wd 5e-05 --seed 0 --tag E35_S16_fhb_lr0.4_s0 --dbeta 0.0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_fhyb_lr0.2_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_fhyb_lr0.4_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_wpred_lr0.2_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_wpred_lr0.4_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_sgdm_lr0.2_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_sgdm_lr0.4_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_pipemare_lr0.2_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_pipemare_lr0.4_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_nag_lr0.2_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_nag_lr0.4_s1
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.2 --wd 5e-05 --seed 1 --tag E35_S16_fhb_lr0.2_s1 --dbeta 0.0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.4 --wd 5e-05 --seed 1 --tag E35_S16_fhb_lr0.4_s1 --dbeta 0.0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_fhyb_lr0.2_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhyb --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_fhyb_lr0.4_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_wpred_lr0.2_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt wpred --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_wpred_lr0.4_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_sgdm_lr0.2_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt sgdm --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_sgdm_lr0.4_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_pipemare_lr0.2_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt pipemare --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_pipemare_lr0.4_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_nag_lr0.2_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt nag --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_nag_lr0.4_s2
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.2 --wd 5e-05 --seed 2 --tag E35_S16_fhb_lr0.2_s2 --dbeta 0.0
+--task imagenet --epochs 16 --bs 512 --eval_every 10008 --res 144 --crop 128 --workers 10 --delay_mode pipeline --stages 16 --opt fhb --lr 0.4 --wd 5e-05 --seed 2 --tag E35_S16_fhb_lr0.4_s2 --dbeta 0.0

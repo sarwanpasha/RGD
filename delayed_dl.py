@@ -75,6 +75,9 @@ def augment(x):
 
 def load_bytes(dev, name):
     # byte-level corpus: enwik8, protein (UniProtKB/Swiss-Prot sequences), dna (human chr21)
+    if os.path.exists(f"{DATA}/{name}.train.bin"):   # pre-tokenized corpus (uint16 token ids)
+        tr = np.fromfile(f"{DATA}/{name}.train.bin", dtype=np.uint16); va = np.fromfile(f"{DATA}/{name}.val.bin", dtype=np.uint16)
+        return torch.from_numpy(tr.astype(np.int64)).to(dev), torch.from_numpy(va.astype(np.int64)).to(dev)
     raw = np.fromfile(f"{DATA}/{name}", dtype=np.uint8); n = raw.size
     tr, va = raw[:int(0.9 * n)], raw[int(0.9 * n):int(0.95 * n)]
     return torch.from_numpy(tr.astype(np.int64)).to(dev), torch.from_numpy(va.astype(np.int64)).to(dev)
@@ -172,7 +175,7 @@ def train(args):
     elif args.task == "imagenet":
         root = f"{DATA}/imagenet"; model = inet_model().to(dev)
         Xte = np.load(f"{root}/val_x_r{args.res}.npy", mmap_mode="r"); Yte = torch.from_numpy(np.load(f"{root}/val_y.npy").astype(np.int64)).to(dev)
-        steps_per_ep = int(os.environ.get("LF_INET_N", 1281167)) // args.bs; T = args.epochs * steps_per_ep
+        steps_per_ep = 1281167 // args.bs; T = args.epochs * steps_per_ep
         loader = iter(torch.utils.data.DataLoader(INetBatches(root, args.res, args.bs, T, args.seed), batch_size=None, shuffle=False,
                                                   num_workers=args.workers, pin_memory=True, prefetch_factor=4, persistent_workers=True))
     elif args.task == "cls":
@@ -181,7 +184,7 @@ def train(args):
         Xte, Yte = torch.from_numpy(Z["Xte"].astype(np.int64)).to(dev), torch.from_numpy(Z["yte"].astype(np.int64)).to(dev)
         model = CharCls(int(Z["ytr"].max()) + 1, d=args.d_model, L=args.n_layers, h=args.n_heads, ctx=Xtr.shape[1]).to(dev); T = args.steps
     else:
-        tr, va = load_bytes(dev, args.data); model = CharLM(d=args.d_model, L=args.n_layers, h=args.n_heads, ctx=args.ctx).to(dev); T = args.steps
+        tr, va = load_bytes(dev, args.data); model = CharLM(V=args.vocab, d=args.d_model, L=args.n_layers, h=args.n_heads, ctx=args.ctx).to(dev); T = args.steps
     params = [p for p in model.parameters()]
     # check parameter registration order matches forward-order stage modules
     so = [p for m in model.stage_modules() for p in m.parameters()]
@@ -247,7 +250,7 @@ def train(args):
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 if args.task in ("cifar", "cls"): l = F.cross_entropy(model(batch[0]).float(), batch[1])
                 elif args.task == "imagenet": l = F.cross_entropy(model(batch[0]).float(), batch[1], label_smoothing=0.1)
-                else: l = F.cross_entropy(model(batch[0]).float().view(-1, 256), batch[1].view(-1))
+                else: l = F.cross_entropy(model(batch[0]).float().view(-1, args.vocab), batch[1].view(-1))
             model.zero_grad(set_to_none=True); l.backward()
             return l, torch.cat([p.grad.reshape(-1) for p in params]).float()
         loss, g = grad_at(Pst)
@@ -262,7 +265,7 @@ def train(args):
                 sec["num"].mul_(0.99).add_(dg * dx, alpha=0.01); sec["den"].mul_(0.99).add_(dx * dx, alpha=0.01)
             sec["g"], sec["x"] = g.clone(), Pst.clone()
             hcur = (sec["num"] / (sec["den"] + 1e-20)).clamp_(min=0.0)
-            corr = (args.gamma if args.opt.startswith("fsec") else 1.0) * hcur * (P - Pst)
+            corr = (args.gamma if args.opt.startswith("fsec") else 1.0) * args.sec_scale * hcur * (P - Pst)
             cn, gn_ = corr.norm(), g.norm()
             if cn > gn_: corr = corr * (gn_ / (cn + 1e-12))
             g = g + corr
@@ -314,7 +317,7 @@ def evaluate(args, model, params, P, L):
             for _ in range(20):
                 ix = torch.randint(0, va.numel() - args.ctx - 1, (64,), device="cuda", generator=g)
                 xb = torch.stack([va[i:i+args.ctx] for i in ix]); yb = torch.stack([va[i+1:i+1+args.ctx] for i in ix])
-                tot += F.cross_entropy(model(xb).float().view(-1, 256), yb.view(-1)).item()
+                tot += F.cross_entropy(model(xb).float().view(-1, args.vocab), yb.view(-1)).item()
             out["val_bpc"] = tot / 20 / math.log(2)
     model.train(); return out
 
@@ -331,6 +334,8 @@ def get_args(argv=None):
     ap.add_argument("--eval_every", type=int, default=1000); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--d_model", type=int, default=384); ap.add_argument("--n_layers", type=int, default=6); ap.add_argument("--n_heads", type=int, default=6)
     ap.add_argument("--res", type=int, default=144); ap.add_argument("--crop", type=int, default=128); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--vocab", type=int, default=256)
+    ap.add_argument("--sec_scale", type=float, default=1.0)   # curvature inflation factor for the secant correction
     ap.add_argument("--data", default="enwik8"); ap.add_argument("--diag_every", type=int, default=0)
     ap.add_argument("--tag", default="run"); ap.add_argument("--out", default=os.environ.get("LF_OUT", "results"))
     return ap.parse_args(argv)

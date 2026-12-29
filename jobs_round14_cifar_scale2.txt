@@ -1,0 +1,162 @@
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_S8_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_S8_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_S8_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_S8_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_S8_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_S8_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_S8_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_S8_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_S8_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_S8_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_S8_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_S8_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_S8_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_S8_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_S8_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_S8_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_S8_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_S8_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_S8_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_S8_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_S8_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_S8_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_S8_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_S8_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_S8_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_S8_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_S8_fhyb_adamw_c2_lr0.001_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_S8u2_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_S8u2_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_S8u2_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_S8u2_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_S8u2_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_S8u2_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_S8u2_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_S8u2_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_S8u2_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_S8u2_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_S8u2_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_S8u2_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_S8u2_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_S8u2_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_S8u2_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_S8u2_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_S8u2_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_S8u2_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_S8u2_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_S8u2_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_S8u2_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_S8u2_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_S8u2_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_S8u2_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_S8u2_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_S8u2_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 2 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_S8u2_fhyb_adamw_c2_lr0.001_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_S8u3_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_S8u3_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_S8u3_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_S8u3_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_S8u3_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_S8u3_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_S8u3_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_S8u3_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_S8u3_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_S8u3_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_S8u3_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_S8u3_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_S8u3_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_S8u3_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_S8u3_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_S8u3_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_S8u3_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_S8u3_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_S8u3_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_S8u3_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_S8u3_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_S8u3_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_S8u3_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_S8u3_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_S8u3_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_S8u3_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 3 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_S8u3_fhyb_adamw_c2_lr0.001_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_S8u4_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_S8u4_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_S8u4_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_S8u4_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_S8u4_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_S8u4_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_S8u4_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_S8u4_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_S8u4_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_S8u4_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_S8u4_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_S8u4_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_S8u4_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_S8u4_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_S8u4_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_S8u4_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_S8u4_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_S8u4_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_S8u4_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_S8u4_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_S8u4_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_S8u4_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_S8u4_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_S8u4_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_S8u4_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_S8u4_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode pipeline --stages 8 --delay_unit 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_S8u4_fhyb_adamw_c2_lr0.001_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_D4_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_D4_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_D4_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_D4_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_D4_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_D4_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_D4_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_D4_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_D4_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_D4_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_D4_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_D4_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_D4_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_D4_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_D4_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_D4_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_D4_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_D4_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_D4_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_D4_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_D4_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_D4_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_D4_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_D4_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_D4_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_D4_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 4 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_D4_fhyb_adamw_c2_lr0.001_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 0 --tag E38_D8_fhyb_c2_lr0.0125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 0 --tag E38_D8_fhyb_c2_lr0.025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 0 --tag E38_D8_fhyb_c2_lr0.05_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 0 --tag E38_D8_fhyb_c2_lr0.1_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 0 --tag E38_D8_fhyb_c2_lr0.2_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 1 --tag E38_D8_fhyb_c2_lr0.0125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 1 --tag E38_D8_fhyb_c2_lr0.025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 1 --tag E38_D8_fhyb_c2_lr0.05_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 1 --tag E38_D8_fhyb_c2_lr0.1_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 1 --tag E38_D8_fhyb_c2_lr0.2_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.0125 --wd 0.0005 --seed 2 --tag E38_D8_fhyb_c2_lr0.0125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.025 --wd 0.0005 --seed 2 --tag E38_D8_fhyb_c2_lr0.025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.05 --wd 0.0005 --seed 2 --tag E38_D8_fhyb_c2_lr0.05_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.1 --wd 0.0005 --seed 2 --tag E38_D8_fhyb_c2_lr0.1_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb --lr 0.2 --wd 0.0005 --seed 2 --tag E38_D8_fhyb_c2_lr0.2_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 0 --tag E38_D8_fhyb_adamw_c2_lr0.000125_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 0 --tag E38_D8_fhyb_adamw_c2_lr0.00025_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 0 --tag E38_D8_fhyb_adamw_c2_lr0.0005_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 0 --tag E38_D8_fhyb_adamw_c2_lr0.001_s0
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 1 --tag E38_D8_fhyb_adamw_c2_lr0.000125_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 1 --tag E38_D8_fhyb_adamw_c2_lr0.00025_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 1 --tag E38_D8_fhyb_adamw_c2_lr0.0005_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 1 --tag E38_D8_fhyb_adamw_c2_lr0.001_s1
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.000125 --wd 0.05 --seed 2 --tag E38_D8_fhyb_adamw_c2_lr0.000125_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.00025 --wd 0.05 --seed 2 --tag E38_D8_fhyb_adamw_c2_lr0.00025_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.0005 --wd 0.05 --seed 2 --tag E38_D8_fhyb_adamw_c2_lr0.0005_s2
+--task cifar --epochs 30 --bs 256 --eval_every 390 --delay_mode random --mean_delay 8 --sec_scale 2.0 --opt fhyb_adamw --lr 0.001 --wd 0.05 --seed 2 --tag E38_D8_fhyb_adamw_c2_lr0.001_s2
