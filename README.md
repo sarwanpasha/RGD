@@ -30,6 +30,17 @@ observed when the gradient arrives.
 (linear weight prediction); `fhb`, `fadamw` (gradient forecasting with an EMA of gradient differences, `--dbeta`);
 `fhb_sb`, `fadamw_sb` (same-batch gradient forecasting). `--gamma` scales the forecast horizon.
 
+Delay-adaptive variants: `fhyb`, `fhyb_adamw` evaluate the gradient at linearly extrapolated weights and correct the residual displacement, known when the gradient arrives, with a diagonal secant curvature estimate; `--sec_scale` multiplies that estimate (2.0 in the later experiments). `fsec`, `fsec_adamw` use the secant correction without extrapolation. `pipemare`, `pipemare_adamw` and `nagpp`, `nagpp_adamw` are the PipeMare and Nesterov-type asynchronous pipeline baselines.
+
+## Larger experiments
+
+| File | Purpose |
+|---|---|
+| `prep_imagenet.py`, `make_jobs_imagenet.py` | ImageNet-1k ResNet-50 with simulated pipelines (`--task imagenet`). |
+| `prep_wt103.py` | Tokenizes WikiText-103 with the GPT-2 byte-pair vocabulary; train with `--task lm --data wt103 --vocab 50257`. |
+| `pipe_train.py`, `run_pipeline.sbatch` | Real pipeline-parallel training with one stage per GPU node: synchronous GPipe (`--mode sync`) and an asynchronous schedule with weight stashing (`--mode async`), with per-stage optimizers `adamw`, `wpred`, `fhyb`, `pipemare`. |
+| `jobs_round12_*.txt` to `jobs_round15_*.txt` | Exact command lines (one run per line) for the longer-delay CIFAR-10 runs, 40-epoch and 16-stage ImageNet, the curvature-scale sweep, and WikiText-103. Run with `python delayed_dl.py JO`FILE WORKER NWORKERS`. |
+
 ## Quick start
 
 ```bash
