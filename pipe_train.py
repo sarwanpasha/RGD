@@ -14,7 +14,7 @@ ap.add_argument("--mb", type=int, default=32); ap.add_argument("--M", type=int, 
 ap.add_argument("--updates", type=int, default=20000); ap.add_argument("--eval_every", type=int, default=1000); ap.add_argument("--eval_batches", type=int, default=40)
 ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--wd", type=float, default=0.1); ap.add_argument("--clip", type=float, default=0.5)
 ap.add_argument("--sec_scale", type=float, default=1.0); ap.add_argument("--gamma", type=float, default=1.0); ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--data", default="data/enwik8"); ap.add_argument("--out", default="results_pipe"); ap.add_argument("--tag", default="run")
+ap.add_argument("--vocab", type=int, default=256); ap.add_argument("--data", default="data/enwik8"); ap.add_argument("--out", default="results_pipe"); ap.add_argument("--tag", default="run")
 a = ap.parse_args()
 rank = int(os.environ.get("SLURM_PROCID", os.environ.get("PMI_RANK", 0))); S = int(os.environ.get("SLURM_NTASKS", os.environ.get("PMI_SIZE", 1)))
 os.makedirs(a.out, exist_ok=True); fn = os.path.join(a.out, a.tag + ".json")
@@ -26,9 +26,9 @@ per = a.layers // S + (1 if rank < a.layers % S else 0); tau = S - 1 - rank if a
 class Stage(nn.Module):
     def __init__(s, first, last):
         super().__init__(); s.first, s.last = first, last
-        if first: s.emb = nn.Embedding(256, a.d); s.pos = nn.Embedding(a.ctx, a.d)
+        if first: s.emb = nn.Embedding(a.vocab, a.d); s.pos = nn.Embedding(a.ctx, a.d)
         s.blocks = nn.ModuleList([TBlock(a.d, a.heads) for _ in range(per)])
-        if last: s.ln = nn.LayerNorm(a.d); s.head = nn.Linear(a.d, 256)
+        if last: s.ln = nn.LayerNorm(a.d); s.head = nn.Linear(a.d, a.vocab)
         s.register_buffer("mask", torch.triu(torch.ones(a.ctx, a.ctx, dtype=torch.bool), 1))
     def forward(s, x):
         if s.first: x = s.emb(x) + s.pos.weight[: x.shape[1]].unsqueeze(0)
@@ -47,8 +47,12 @@ def as_dict(vec):
 
 # ---------------- data: rank 0 draws inputs, the last rank draws the matching targets from the same index stream ----------------
 if rank in (0, S - 1):
-    raw = np.fromfile(a.data, dtype=np.uint8); N = raw.size
-    tr = torch.from_numpy(raw[:int(0.9 * N)].astype(np.int64)).to(dev); va = torch.from_numpy(raw[int(0.9 * N):int(0.95 * N)].astype(np.int64)).to(dev)
+    if os.path.exists(a.data + ".train.bin"):   # pre-tokenized corpus (uint16 token ids)
+        tr = torch.from_numpy(np.fromfile(a.data + ".train.bin", dtype=np.uint16).astype(np.int64)).to(dev)
+        va = torch.from_numpy(np.fromfile(a.data + ".val.bin", dtype=np.uint16).astype(np.int64)).to(dev)
+    else:
+        raw = np.fromfile(a.data, dtype=np.uint8); N = raw.size
+        tr = torch.from_numpy(raw[:int(0.9 * N)].astype(np.int64)).to(dev); va = torch.from_numpy(raw[int(0.9 * N):int(0.95 * N)].astype(np.int64)).to(dev)
 gtr = torch.Generator(); gtr.manual_seed(a.seed)
 def draw(src, g):
     ix = torch.randint(0, src.numel() - a.ctx - 1, (a.mb,), generator=g).tolist()
@@ -102,7 +106,7 @@ def compute_fwd(xin, xe):
 def act(rec): return None if rank == S - 1 else rec[1].detach().to(torch.bfloat16).contiguous()
 def compute_bwd(rec, g, scale=1.0):
     x, out, y, xe = rec
-    if rank == S - 1: (F.cross_entropy(out.float().reshape(-1, 256), y.reshape(-1)) * scale).backward()
+    if rank == S - 1: (F.cross_entropy(out.float().reshape(-1, a.vocab), y.reshape(-1)) * scale).backward()
     else: out.backward(g.to(out.dtype))
     return None if rank == 0 else x.grad.to(torch.bfloat16).contiguous()
 def leaf(vec): return vec.detach().clone().requires_grad_(True)
@@ -140,7 +144,7 @@ def evaluate():
         y = draw(va, g) if (rank == S - 1 and rank != 0) else None
         with torch.autocast("cuda", dtype=torch.bfloat16): out = torch.func.functional_call(stage, d, (x,))
         if rank < S - 1: p2p(send_t=out.to(torch.bfloat16).contiguous(), send_to=nxt)
-        else: tot += F.cross_entropy(out.float().reshape(-1, 256), y.reshape(-1)).item()
+        else: tot += F.cross_entropy(out.float().reshape(-1, a.vocab), y.reshape(-1)).item()
     return tot / a.eval_batches / math.log(2)
 
 log = []; done = 0; train_secs = 0.0; dist.barrier()

@@ -67,6 +67,13 @@ def cifar(dev):
     f = lambda d: ((torch.tensor(d.data).permute(0, 3, 1, 2).float() / 255 - mean) / std).to(dev)
     return f(tr), torch.tensor(tr.targets).to(dev), f(te), torch.tensor(te.targets).to(dev)
 
+def holdout(args, Xtr, Ytr, Xte, Yte):
+    # --val_holdout N: evaluate on N held-out training images (fixed split) instead of the test set
+    if args.val_holdout <= 0: return Xtr, Ytr, Xte, Yte
+    pm = torch.randperm(Xtr.shape[0], generator=torch.Generator().manual_seed(1234)).to(Xtr.device)
+    hv, ht = pm[:args.val_holdout], pm[args.val_holdout:]
+    return Xtr[ht], Ytr[ht], Xtr[hv], Ytr[hv]
+
 def augment(x):
     n = x.shape[0]
     flip = torch.rand(n, device=x.device) < 0.5; x = torch.where(flip.view(-1, 1, 1, 1), x.flip(3), x)
@@ -170,7 +177,7 @@ def train(args):
     dev = "cuda"; torch.manual_seed(args.seed); np.random.seed(args.seed)
     torch.backends.cudnn.benchmark = True; torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
     if args.task == "cifar":
-        Xtr, Ytr, Xte, Yte = cifar(dev); model = ResNet18().to(dev)
+        Xtr, Ytr, Xte, Yte = cifar(dev); Xtr, Ytr, Xte, Yte = holdout(args, Xtr, Ytr, Xte, Yte); model = ResNet18().to(dev)
         steps_per_ep = Xtr.shape[0] // args.bs; T = args.epochs * steps_per_ep
     elif args.task == "imagenet":
         root = f"{DATA}/imagenet"; model = inet_model().to(dev)
@@ -335,6 +342,7 @@ def get_args(argv=None):
     ap.add_argument("--d_model", type=int, default=384); ap.add_argument("--n_layers", type=int, default=6); ap.add_argument("--n_heads", type=int, default=6)
     ap.add_argument("--res", type=int, default=144); ap.add_argument("--crop", type=int, default=128); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--vocab", type=int, default=256)
+    ap.add_argument("--val_holdout", type=int, default=0)
     ap.add_argument("--sec_scale", type=float, default=1.0)   # curvature inflation factor for the secant correction
     ap.add_argument("--data", default="enwik8"); ap.add_argument("--diag_every", type=int, default=0)
     ap.add_argument("--tag", default="run"); ap.add_argument("--out", default=os.environ.get("LF_OUT", "results"))

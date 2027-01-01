@@ -1,0 +1,21 @@
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_fhyb_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt wpred --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_wpred_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt fhb --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_fhb_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt nag --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_nag_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt sgdm --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_sgdm_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt pipemare --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S8_pipemare_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 1 --opt sgdm --lr 0.4 --wd 5e-05 --seed 0 --tag E42_S1_sgdm_lr0.4_s0
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_fhyb_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt wpred --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_wpred_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt fhb --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_fhb_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt nag --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_nag_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt sgdm --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_sgdm_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt pipemare --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S8_pipemare_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 1 --opt sgdm --lr 0.4 --wd 5e-05 --seed 1 --tag E42_S1_sgdm_lr0.4_s1
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --sec_scale 2.0 --opt fhyb --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_fhyb_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt wpred --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_wpred_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt fhb --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_fhb_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt nag --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_nag_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt sgdm --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_sgdm_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 8 --opt pipemare --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S8_pipemare_lr0.4_s2
+--task imagenet --epochs 40 --bs 512 --eval_every 10008 --res 256 --crop 224 --workers 10 --delay_mode pipeline --stages 1 --opt sgdm --lr 0.4 --wd 5e-05 --seed 2 --tag E42_S1_sgdm_lr0.4_s2
